@@ -44,6 +44,8 @@ Every landing page says, in a short section or in the footer, that the work is m
    }
    ```
 
+   A page the site makes some other way, such as a manual written in HTML or built by the project's own script, can still get a PDF: add `"print": ["manual.html"]` and put a link to `manual.pdf` on the page yourself.
+
    `to` defaults to the file's name in lower case. `toc` adds a list of contents (2 for main headings, 3 to include the next level down). `pdf` adds the PDF.
 4. From the top of the project, run `node ../landing-kit/pages.mjs`.
 5. Change the site's links from GitHub to the new pages.

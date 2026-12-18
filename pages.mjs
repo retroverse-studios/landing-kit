@@ -37,7 +37,7 @@ const template = readFileSync(join(root, "pages", conf.template || "template.htm
 const assetDir = conf.assets || "assets/pages";
 
 // Which markdown file becomes which page: "AI-USE.md" -> "ai-use.html".
-const pages = conf.pages.map(p => ({
+const pages = (conf.pages || []).map(p => ({
   ...p,
   from: posix.normalize(p.from),
   to: p.to || basename(p.from, ".md").toLowerCase() + ".html",
@@ -85,23 +85,32 @@ for (const page of pages) {
     written.push(page.to);
   }
 
-  if (page.pdf) {
-    const pdfOut = join(site, page.to.replace(/\.html$/, ".pdf"));
-    const stamp = hash(filled + readAll(site, "css"));
-    const stampFile = join(root, "pages", ".pdf-stamps.json");
-    const stamps = existsSync(stampFile) ? JSON.parse(readFileSync(stampFile, "utf8")) : {};
-    const fresh = existsSync(pdfOut) && stamps[page.to] === stamp;
-    if (mode === "check") {
-      if (!fresh) problems.push(`${basename(pdfOut)} is out of date: run pages.mjs`);
-    } else if (!fresh) {
-      // On paper nothing can be unfolded, so everything folded is open.
-      const print = join(site, `.print-${page.to}`);
-      writeFileSync(print, filled.replace(/<details(?![^>]*\bopen\b)/g, "<details open"));
-      try { printPdf(print, pdfOut); } finally { rmSync(print, { force: true }); }
-      stamps[page.to] = stamp;
-      writeFileSync(stampFile, JSON.stringify(stamps, null, 2) + "\n");
-      written.push(basename(pdfOut));
-    }
+  if (page.pdf) pdfFor(filled, page.to);
+}
+
+// A page the site makes some other way can still have a PDF printed from it.
+for (const to of conf.print || []) {
+  const file = join(site, to);
+  if (!existsSync(file)) { problems.push(`"print" names ${to}, which is not in the site`); continue; }
+  pdfFor(readFileSync(file, "utf8"), to);
+}
+
+function pdfFor(html, to) {
+  const pdfOut = join(site, to.replace(/\.html$/, ".pdf"));
+  const stamp = hash(html + readAll(site, "css"));
+  const stampFile = join(root, "pages", ".pdf-stamps.json");
+  const stamps = existsSync(stampFile) ? JSON.parse(readFileSync(stampFile, "utf8")) : {};
+  const fresh = existsSync(pdfOut) && stamps[to] === stamp;
+  if (mode === "check") {
+    if (!fresh) problems.push(`${relative(site, pdfOut)} is out of date: run pages.mjs`);
+  } else if (!fresh) {
+    // On paper nothing can be unfolded, so everything folded is open.
+    const print = join(site, dirname(to), `.print-${basename(to)}`);
+    writeFileSync(print, html.replace(/<details(?![^>]*\bopen\b)/g, "<details open"));
+    try { printPdf(print, pdfOut); } finally { rmSync(print, { force: true }); }
+    stamps[to] = stamp;
+    writeFileSync(stampFile, JSON.stringify(stamps, null, 2) + "\n");
+    written.push(relative(site, pdfOut));
   }
 }
 
