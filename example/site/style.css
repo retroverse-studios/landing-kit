@@ -1,0 +1,14 @@
+/* the example's own look: night sea and lamp light */
+:root{--sea:#14213d;--lamp:#fca311;--paper:#f4f1ea;--ink:#1b1b1b;--rule:#d6d0c2}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Georgia,serif}
+.in{max-width:1000px;margin:auto;padding-inline:16px}
+.bar{background:var(--sea);padding:12px 16px}.bar a{color:var(--lamp);font-weight:700;text-decoration:none}
+.doc-head{background:var(--sea);color:#fff;padding:32px 0}.doc-head h1{margin:0 0 8px}
+.doc-wrap{display:grid;gap:32px;padding-block:32px}.doc-wrap.has-toc{grid-template-columns:minmax(0,14rem) minmax(0,1fr)}
+.doc{background:#fff;border:1px solid var(--rule);padding:24px 32px}
+.doc img{width:96px;image-rendering:pixelated}
+.doc table{border-collapse:collapse}.doc td,.doc th{border-bottom:1px solid var(--rule);padding:6px 12px 6px 0;text-align:left}
+.doc pre{background:var(--sea);color:#fff;padding:12px;overflow-x:auto}
+.toc ol{list-style:none;padding:0}.pdf{display:inline-block;margin-top:12px;color:var(--sea);background:var(--lamp);padding:8px 16px;font-weight:700;text-decoration:none}
+@media(max-width:800px){.doc-wrap.has-toc{grid-template-columns:minmax(0,1fr)}}
+@media print{.bar,.pdf,.toc{display:none}.doc-head{background:none;color:var(--ink)}.doc{border:0;padding:0}}

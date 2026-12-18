@@ -1,0 +1,7 @@
+{
+  "repo": "https://github.com/retroverse-studios/lighthouse",
+  "pages": [
+    { "from": "MANUAL.md", "to": "manual.html", "toc": 2, "pdf": true },
+    { "from": "NOTES.md" }
+  ]
+}

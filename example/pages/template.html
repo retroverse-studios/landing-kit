@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{plainTitle}} · The Lighthouse</title>
+<meta name="description" content="{{description}}">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a href="index.html">The Lighthouse</a></header>
+<div class="doc-head"><div class="in">
+  <h1>{{title}}</h1>
+  {{pdf}}
+</div></div>
+<main class="in doc-wrap{{tocClass}}">
+  {{toc}}
+  <article class="doc">
+{{content}}
+  </article>
+</main>
+<footer class="in"><p>Made from <code>{{from}}</code> in the <a href="{{repo}}">repository</a>.</p></footer>
+</body>
+</html>
