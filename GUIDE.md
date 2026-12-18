@@ -19,6 +19,7 @@ Manuals, hint books, stories, comics, journals, design notes and the AI statemen
 
 - The markdown stays the source. The page is made from it, so the two cannot drift apart.
 - Things people may want to keep or print (a manual, a hint book, a companion book, comics) also get a **Download PDF** button. The PDF is made from the page itself, so it has the same type and colours.
+- In a PDF, anything folded away on the page (a hint behind a click) is printed open, since paper cannot be clicked.
 - The AI statement and the journal get a page, but no PDF.
 - Links to code and folders may still go to GitHub. That is where code belongs.
 
@@ -58,6 +59,7 @@ Every landing page says, in a short section or in the footer, that the work is m
 | `{{content}}` | The document |
 | `{{pdf}}` | The **Download PDF** link, when the page has one |
 | `{{from}}`, `{{repo}}` | The markdown file's path, and the repository's address |
+| `{{name}}` | The page's file name without `.html`, for a class that styles one page differently |
 
 ## What the check looks for
 

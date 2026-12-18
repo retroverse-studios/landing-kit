@@ -74,7 +74,7 @@ for (const page of pages) {
     title, plainTitle,
     description: escapeAttr(page.description || firstSentence(html)),
     toc, tocClass: toc ? " has-toc" : "", content: html, pdf: pdfLink,
-    repo, from: page.from,
+    repo, from: page.from, name: page.to.replace(/\.html$/, ""),
   });
   const out = join(site, page.to);
   const old = existsSync(out) ? readFileSync(out, "utf8") : null;
@@ -94,7 +94,10 @@ for (const page of pages) {
     if (mode === "check") {
       if (!fresh) problems.push(`${basename(pdfOut)} is out of date: run pages.mjs`);
     } else if (!fresh) {
-      printPdf(out, pdfOut);
+      // On paper nothing can be unfolded, so everything folded is open.
+      const print = join(site, `.print-${page.to}`);
+      writeFileSync(print, filled.replace(/<details(?![^>]*\bopen\b)/g, "<details open"));
+      try { printPdf(print, pdfOut); } finally { rmSync(print, { force: true }); }
       stamps[page.to] = stamp;
       writeFileSync(stampFile, JSON.stringify(stamps, null, 2) + "\n");
       written.push(basename(pdfOut));
@@ -102,9 +105,9 @@ for (const page of pages) {
   }
 }
 
-// No page of the site should send a reader to our own markdown on GitHub.
-// Other people's are theirs to show as they like.
-const owner = conf.owner || (repo.match(/^https:\/\/github\.com\/[^/]+/) || [""])[0];
+// No page of the site should send a reader to this project's markdown on
+// GitHub. Other projects' are for their own sites to show.
+const owner = repo;
 for (const f of owner ? htmlFiles(site) : []) {
   const text = readFileSync(f, "utf8");
   for (const m of text.matchAll(/href="(https:\/\/github\.com\/[^"]*\/blob\/[^"]*\.md)(#[^"]*)?"/g)) {
