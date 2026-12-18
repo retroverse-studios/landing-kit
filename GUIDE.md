@@ -31,6 +31,7 @@ Every landing page says, in a short section or in the footer, that the work is m
 
 1. Move the landing page's `<style>` into `site/style.css` and link it, if it is not there already.
 2. Copy `example/pages/template.html` to the project's `pages/template.html`. Give it the landing page's own header bar, footer and fonts. Add styles for `.doc-head`, `.doc-wrap`, `.doc`, `.toc` and `.pdf` to `style.css`, with print styles that hide the header bar and buttons. `twenty-seven-fields` is a full example.
+   A printed page is narrower than 800 pixels, so the site's phone styles also apply in a PDF. Give document-only parts class names of their own, so a phone rule meant for the landing page does not reach them.
 3. List the documents in `pages/pages.json`:
 
    ```json
