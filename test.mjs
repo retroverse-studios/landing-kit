@@ -43,7 +43,7 @@ try {
   ok(notes.includes('href="manual.html"') && !notes.includes('class="pdf"'), "a page without a PDF offers none");
   ok(!notes.includes('has-toc'), "a page without contents has no contents column");
 
-  ok(existsSync(join(dir, "site/index.pdf")), "a page made another way gets its PDF too");
+  ok(existsSync(join(dir, "site/poster.pdf")), "a page made another way gets its PDF too");
   ok(run("check").code === 0, "check passes on what was built");
   ok(/already up to date/.test(run("build").out), "building twice changes nothing");
 
@@ -54,10 +54,11 @@ try {
   ok(!readFileSync(join(dir, "site/manual.pdf")).equals(stamp), "the PDF is made again when the text changes");
 
   const index = read("index.html");
-  writeFileSync(join(dir, "site/index.html"), index.replace("</main>", "<p>More.</p></main>"));
+  const poster = read("poster.html");
+  writeFileSync(join(dir, "site/poster.html"), poster.replace("</main>", "<p>More.</p></main>"));
   c0 = run("check");
-  ok(c0.code === 1 && /index.pdf is out of date/.test(c0.out), "check finds a printed page that has changed since its PDF");
-  writeFileSync(join(dir, "site/index.html"), index);
+  ok(c0.code === 1 && /poster.pdf is out of date/.test(c0.out), "check finds a printed page that has changed since its PDF");
+  writeFileSync(join(dir, "site/poster.html"), poster);
   writeFileSync(join(dir, "site/index.html"), index.replace("</main>",
     '<a href="https://github.com/retroverse-studios/lighthouse/blob/main/MANUAL.md">x</a></main>'));
   c = run("check");
