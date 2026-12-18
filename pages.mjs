@@ -164,10 +164,11 @@ function rewriteLinks(html, page) {
     const target = posix.normalize(posix.join(here, decodeURI(path)));
     if (pageFor.has(target)) return `${attr}="${pageFor.get(target)}${hash}"`;
     const abs = join(root, target);
+    const siteDir = (conf.site || "site") + "/";
+    if (target.startsWith(siteDir) && existsSync(abs) && statSync(abs).isFile()) {
+      return `${attr}="${posix.relative(siteDir, target)}${hash}"`;
+    }
     if (attr === "src" && existsSync(abs) && statSync(abs).isFile()) {
-      if (target.startsWith((conf.site || "site") + "/")) {
-        return `${attr}="${posix.relative(conf.site || "site", target)}"`;
-      }
       const name = target.replace(/\//g, "-");
       mkdirSync(join(site, assetDir), { recursive: true });
       copyFileSync(abs, join(site, assetDir, name));

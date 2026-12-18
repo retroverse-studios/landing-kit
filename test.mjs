@@ -29,6 +29,7 @@ try {
   ok(!/<h1[^>]*id=/.test(manual), "the heading is not repeated in the text");
   ok(manual.includes('href="notes.html#the-stairs"'), "a link to another rendered file goes to its page");
   ok(manual.includes('href="https://github.com/retroverse-studios/lighthouse/blob/main/src/lamp.asm"'), "a link to code goes to GitHub");
+  ok(manual.includes('href="index.html"'), "a link to a file in the site goes to it there");
   ok(manual.includes('src="assets/pages/art-lamp.png"') && existsSync(join(dir, "site/assets/pages/art-lamp.png")), "a picture is copied beside the pages");
   ok(/<table>[\s\S]*Trim the wick/.test(manual), "tables come through");
   ok(manual.includes('<nav class="toc"') && manual.includes('href="#controls"'), "the contents list is made");
